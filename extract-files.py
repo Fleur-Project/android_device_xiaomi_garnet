@@ -120,6 +120,11 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/soundfx/libdlbvol.so': blob_fixup()
         .add_needed('libspatializerparamstorage.so'),
     (
+        'vendor/bin/hw/dolbycodec2',
+        'vendor/bin/hw/vendor.dolby.media.c2@1.0-service',
+    ): blob_fixup()
+        .sig_replace('00 21 80 52', '00 28 80 52'),
+    (
         'vendor/lib64/libagm.so',
         'vendor/lib64/libmcs.so',
         'vendor/lib64/libkaraokepal.so',
